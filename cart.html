@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Shopping Cart - Green Land</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- SHOPPING CART PAGE -->
+    <main class="cart-page">
+      <div class="cart-layout">
+        <!-- LEFT SIDE: SHOPPING CART -->
+        <div class="cart-left">
+          <a href="index.html" class="continue-link">
+            <span aria-hidden="true">←</span>
+            Shopping Continue
+          </a>
+
+          <div class="cart-heading">
+            <h1>Shopping cart</h1>
+            <p>
+              You have
+              <span id="cart-count">0</span>
+              items in your cart
+            </p>
+          </div>
+
+          <!-- PRODUCTS FROM LOCAL STORAGE -->
+          <div id="cart-items"></div>
+        </div>
+
+        <!-- RIGHT SIDE: CARD DETAILS -->
+        <div class="cart-right">
+          <section
+            class="checkout-section"
+            id="checkout-section"
+            aria-labelledby="payment-title"
+          >
+            <h2 id="payment-title">Card Details</h2>
+
+            <!-- CARD TYPES -->
+
+            <div class="card-types">
+              <div class="card-type">
+                <img src="./images/payment/mastercard.png" alt="Mastercard" />
+              </div>
+
+              <div class="card-type">
+                <img src="./images/payment/visa.png" alt="Visa" />
+              </div>
+
+              <div class="card-type">
+                <img src="./images/payment/rupay.png" alt="RuPay" />
+              </div>
+
+              <div class="card-type">
+                <span>See all</span>
+              </div>
+            </div>
+
+            <!-- PAYMENT FORM -->
+            <form id="payment-form" autocomplete="off" novalidate>
+              <!-- FULL NAME -->
+              <div class="form-group">
+                <label for="full-name"> Name on card </label>
+
+                <input
+                  type="text"
+                  id="full-name"
+                  name="checkout-customer-name"
+                  placeholder="Name"
+                  autocomplete="off"
+                  aria-describedby="name-error"
+                />
+
+                <small
+                  class="error-message"
+                  id="name-error"
+                  aria-live="polite"
+                ></small>
+              </div>
+
+              <!-- CARD NUMBER -->
+              <div class="form-group">
+                <label for="card-number"> Card Number </label>
+
+                <input
+                  type="text"
+                  id="card-number"
+                  name="demo-card-number"
+                  placeholder="1111 2222 3333 4444"
+                  inputmode="numeric"
+                  maxlength="19"
+                  autocomplete="off"
+                  aria-describedby="card-error"
+                />
+
+                <small
+                  class="error-message"
+                  id="card-error"
+                  aria-live="polite"
+                ></small>
+              </div>
+
+              <!-- EXPIRY DATE AND CVV -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expiry-date"> Expiration date </label>
+
+                  <input
+                    type="text"
+                    id="expiry-date"
+                    name="demo-expiry-date"
+                    placeholder="MM/YY"
+                    inputmode="numeric"
+                    maxlength="5"
+                    autocomplete="off"
+                    aria-describedby="expiry-error"
+                  />
+
+                  <small
+                    class="error-message"
+                    id="expiry-error"
+                    aria-live="polite"
+                  ></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="cvv">CVV</label>
+
+                  <input
+                    type="password"
+                    id="cvv"
+                    name="demo-cvv"
+                    placeholder="123"
+                    inputmode="numeric"
+                    maxlength="4"
+                    autocomplete="off"
+                    aria-describedby="cvv-error"
+                  />
+
+                  <small
+                    class="error-message"
+                    id="cvv-error"
+                    aria-live="polite"
+                  ></small>
+                </div>
+              </div>
+
+              <!-- ORDER SUMMARY -->
+              <div class="cart-summary">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <strong id="cart-subtotal">$0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                  <span>Shipping</span>
+                  <strong id="shipping-cost">$0.00</strong>
+                </div>
+
+                <div class="summary-row summary-total">
+                  <span>Total (Tax incl.)</span>
+                  <strong id="cart-total">$0.00</strong>
+                </div>
+              </div>
+
+              <!-- CHECKOUT BUTTON -->
+              <button type="submit" class="pay-button" id="checkout-btn">
+                <span id="checkout-total">$0.00</span>
+                <span>Checkout →</span>
+              </button>
+
+              <p class="payment-demo-note">
+                Demo checkout only. Do not enter real card details.
+              </p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- PAYMENT SUCCESS MODAL -->
+    <div
+      class="success-overlay"
+      id="payment-success"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="success-title"
+    >
+      <div class="success-box">
+        <h2 id="success-title">Order has been paid successfully</h2>
+
+        <div class="success-icon" aria-hidden="true">✓</div>
+
+        <a href="index.html" class="continue-shopping"> Continue Shopping </a>
+      </div>
+    </div>
+
+    <!-- REMOVE PRODUCT MODAL -->
+    <div
+      id="remove-modal"
+      class="remove-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="remove-modal-title"
+      aria-describedby="remove-modal-description"
+      hidden
+    >
+      <div class="remove-modal-content">
+        <div class="remove-modal-icon">
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="M19 6l-1 14H6L5 6" />
+            <path d="M10 10v7" />
+            <path d="M14 10v7" />
+          </svg>
+        </div>
+
+        <h2 id="remove-modal-title">Remove Product?</h2>
+
+        <p id="remove-modal-description">
+          Are you sure you want to remove this product from your shopping cart?
+        </p>
+
+        <div class="remove-modal-actions">
+          <button type="button" id="cancel-remove" class="cancel-remove-btn">
+            Cancel
+          </button>
+
+          <button type="button" id="confirm-remove" class="confirm-remove-btn">
+            Yes, Remove
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- JAVASCRIPT -->
+    <script src="cart.js"></script>
+  </body>
+</html>

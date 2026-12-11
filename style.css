@@ -1,0 +1,2339 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.logo h2 {
+  color: #245c3a;
+  font-size: 26px;
+}
+
+.navbar {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 16px;
+}
+
+.navbar a:hover {
+  color: #245c3a;
+}
+
+.cart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#cart-count {
+  font-size: 14px;
+  color: white;
+  background-color: #245c3a;
+  padding: 4px 8px;
+  border-radius: 50%;
+}
+
+.hero {
+  background-color: #173d2b;
+  background-image: url("images/hero.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero-content h1 {
+  color: white;
+  font-size: 56px;
+  margin-bottom: 15px;
+}
+
+.hero-content h2 {
+  color: #dcebdd;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  color: white;
+  font-size: 20px;
+}
+
+.products-section {
+  padding: 50px 60px;
+}
+
+.products-section h2 {
+  font-size: 30px;
+  margin-bottom: 25px;
+  color: #173d2b;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.category-btn {
+  padding: 10px 20px;
+  border: 1px solid #d4d4d4;
+  border-radius: 25px;
+  background-color: white;
+  color: #333333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.category-btn:hover {
+  border-color: #245c3a;
+  color: #245c3a;
+}
+
+.category-btn.active {
+  background-color: #245c3a;
+  color: white;
+  border-color: #245c3a;
+}
+
+/* RENDITJA E PRODUKTEVE */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+/* KARTELA E PRODUKTIT */
+
+.product-card {
+  border: 1px solid #eeeeee;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: white;
+}
+
+/* FOTOGRAFIA E PRODUKTIT */
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background-color: #f7f7f7;
+}
+
+/* INFORMACIONET E PRODUKTIT */
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+/* ÇMIMI */
+
+.product-price {
+  color: #245c3a;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* BUTONI ADD TO CART */
+
+.add-to-cart {
+  width: 100%;
+  padding: 12px;
+  background-color: #245c3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.add-to-cart:hover {
+  background-color: #173d2b;
+}
+
+/* PËRSHTATJA PËR TABLET */
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* PËRSHTATJA PËR TELEFON */
+
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SHOPPING CART PAGE */
+
+.cart-page {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 30px;
+}
+
+.cart-page h1 {
+  color: #173d2b;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+#cart-items {
+  min-height: 150px;
+  padding: 25px;
+  background-color: #f7f7f7;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.cart-summary {
+  padding: 25px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+}
+
+.cart-summary h2 {
+  color: #173d2b;
+  margin-bottom: 20px;
+}
+
+.cart-summary p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+#checkout-btn {
+  background-color: #245c3a;
+  color: white;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#checkout-btn:hover {
+  background-color: #173d2b;
+}
+
+/* PRODUKTET NË SHPORTË */
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 20px 0;
+  border-bottom: 1px solid #dddddd;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  background-color: white;
+  border-radius: 10px;
+}
+
+.cart-item-info h3 {
+  color: #173d2b;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.cart-item-info p {
+  margin-bottom: 7px;
+  color: #444444;
+}
+
+@media (max-width: 480px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* CHECKOUT SECTION */
+
+.checkout-section {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  border: 1px solid #dddddd;
+  border-radius: 15px;
+  background-color: white;
+  display: none;
+}
+
+.checkout-section h2 {
+  color: #173d2b;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  padding: 13px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 15px;
+  width: 100%;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #245c3a;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.error-message {
+  color: #c0392b;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.pay-button {
+  width: 100%;
+  padding: 15px;
+  background-color: #245c3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pay-button:hover {
+  background-color: #173d2b;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .checkout-section {
+    padding: 20px;
+  }
+}
+
+/* VALIDIMI I FORMULARIT */
+
+.form-group input.input-error {
+  border: 2px solid #c0392b;
+  background-color: #fff8f8;
+}
+
+.error-message {
+  display: block;
+  color: #c0392b;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* PAYMENT SUCCESS */
+
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.success-box {
+  background-color: white;
+  padding: 45px 30px;
+  border-radius: 18px;
+  text-align: center;
+  max-width: 450px;
+  width: 100%;
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background-color: #245c3a;
+  color: white;
+  font-size: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 25px;
+}
+
+.success-box h2 {
+  color: #173d2b;
+  margin-bottom: 15px;
+}
+
+.success-box p {
+  color: #555555;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.continue-shopping {
+  display: inline-block;
+  background-color: #245c3a;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.continue-shopping:hover {
+  background-color: #173d2b;
+}
+
+/* CART LINK */
+
+a.cart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.payment-demo-note {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+}
+
+/* ===================================
+   SHOPPING CART - FIGMA DESIGN
+=================================== */
+
+.cart-page {
+  max-width: 1450px;
+  margin: 30px auto;
+  padding: 20px 35px;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  gap: 45px;
+  align-items: start;
+}
+
+.cart-left,
+.cart-right {
+  min-width: 0;
+}
+
+/* LEFT SIDE */
+
+.continue-link {
+  display: inline-block;
+  color: #222;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 35px;
+}
+
+.continue-link:hover {
+  color: #075b48;
+}
+
+.cart-heading {
+  margin-bottom: 25px;
+}
+
+.cart-heading h1 {
+  color: #222;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.cart-heading p {
+  font-size: 13px;
+  color: #555;
+}
+
+.cart-heading #cart-count {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* CART ITEMS */
+
+.cart-left #cart-items {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  min-height: 100px;
+}
+
+.cart-left .cart-item {
+  background: #fff;
+  border: 1px solid #e7e7e7;
+  border-radius: 9px;
+  padding: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.cart-left .cart-item img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cart-left .cart-item-info h3 {
+  color: #222;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.cart-left .cart-item-info p {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+/* RIGHT SIDE - GREEN PANEL */
+
+.cart-right .checkout-section {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 30px;
+  background: #4b9d83;
+  border: none;
+  border-radius: 8px;
+}
+
+.cart-right .checkout-section h2 {
+  color: white;
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+/* CARD TYPES */
+
+.card-types {
+  margin-bottom: 25px;
+}
+
+.card-types p {
+  color: white;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.card-type-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.card-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 3px;
+  text-align: center;
+}
+
+/* FORM */
+
+.cart-right .form-group label {
+  color: white;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.cart-right .form-group input {
+  background: rgba(255, 255, 255, 0.17);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 13px;
+}
+
+.cart-right .form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cart-right .form-group input:focus {
+  border-color: white;
+  outline: none;
+}
+
+.cart-right .form-group input.input-error {
+  border: 2px solid #ff4d4d;
+}
+
+.cart-right .error-message {
+  color: #ffe3e3;
+}
+
+/* SUMMARY */
+
+.cart-right .cart-summary {
+  padding: 20px 0;
+  margin-top: 5px;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: white;
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.summary-row strong {
+  font-weight: 500;
+}
+
+.summary-total {
+  margin-top: 10px;
+}
+
+/* CHECKOUT BUTTON */
+
+.cart-right .pay-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: #075b48;
+  padding: 17px 20px;
+  border-radius: 5px;
+  color: white;
+}
+
+.cart-right .pay-button:hover {
+  background: #064536;
+}
+
+.cart-right .payment-demo-note {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+}
+
+/* SUCCESS MODAL */
+
+.success-overlay {
+  background: rgba(0, 70, 55, 0.4);
+}
+
+.success-box {
+  max-width: 450px;
+  border-radius: 6px;
+}
+
+.success-box h2 {
+  color: #222;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.success-icon {
+  background: #4b9d83;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-page {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cart-left .cart-item {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .cart-left .cart-item img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .cart-right .checkout-section {
+    padding: 20px;
+  }
+
+  .card-type-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* CHECKOUT DISABLED */
+
+.cart-right .pay-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* QUANTITY BUTTONS */
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.quantity-controls button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+  background-color: #ffffff;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.quantity-controls button:hover {
+  background-color: #e9f3ef;
+}
+
+/* REMOVE BUTTON */
+
+.remove-btn {
+  border: none;
+  background: transparent;
+  color: #b33b3b;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.remove-btn:hover {
+  text-decoration: underline;
+}
+
+/* ==================================
+   CART PRODUCTS - FIGMA STYLE
+================================== */
+
+.cart-left .cart-item {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr) 65px 85px 32px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  min-height: 105px;
+  margin-bottom: 16px;
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+}
+
+.cart-left .cart-product-image {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #f5f5f5;
+}
+
+.cart-product-details {
+  min-width: 0;
+}
+
+.cart-product-details h3 {
+  color: #202020;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+.cart-product-details p {
+  color: #888;
+  font-size: 11px;
+  margin: 0;
+}
+
+.cart-left .quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.quantity-number {
+  font-size: 14px;
+  color: #222;
+}
+
+.quantity-arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cart-left .quantity-arrows button {
+  width: 22px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cart-left .quantity-arrows button:hover {
+  color: #4b9d83;
+}
+
+.cart-product-price {
+  font-size: 14px;
+  color: #222;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cart-left .remove-btn {
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 19px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.cart-left .remove-btn:hover {
+  color: #c0392b;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .cart-left .cart-item {
+    grid-template-columns: 60px minmax(0, 1fr) 55px 65px 25px;
+    gap: 8px;
+  }
+
+  .cart-left .cart-product-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cart-product-price {
+    font-size: 12px;
+  }
+}
+
+/* TELEFON */
+
+@media (max-width: 550px) {
+  .cart-left .cart-item {
+    grid-template-columns: 65px minmax(0, 1fr) 30px;
+    gap: 10px;
+  }
+
+  .cart-left .cart-product-image {
+    width: 65px;
+    height: 65px;
+  }
+
+  .cart-left .quantity-controls {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .cart-product-price {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .cart-left .remove-btn {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+.cart-left .remove-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-left .remove-btn:hover {
+  color: #c0392b;
+}
+
+/* PAYMENT CARD LOGOS */
+
+.card-types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 15px 0 30px;
+}
+
+.card-type {
+  height: 55px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+}
+
+.card-type img {
+  width: 100%;
+  max-width: 75px;
+  max-height: 38px;
+  object-fit: contain;
+}
+
+.card-type span {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* CARD TYPE - FIGMA FIX */
+
+.card-types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 15px 0 30px;
+}
+
+.card-type {
+  width: 100%;
+  min-width: 0;
+  height: 60px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+
+.card-type img {
+  display: block;
+  width: 100%;
+  max-width: 85px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.card-type span {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* FIX PAYMENT LOGOS */
+
+.cart-right .card-types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.cart-right .card-type {
+  width: 100%;
+  min-width: 0;
+  height: 60px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cart-right .card-type img {
+  display: block;
+  width: 100%;
+  max-width: 85px;
+  height: 38px;
+  object-fit: contain;
+}
+
+/* =================================
+   CART PAGE - FIGMA REFINEMENTS
+================================= */
+
+/* Paneli i gjelbër */
+.cart-right {
+  padding: 24px 22px;
+  border-radius: 7px;
+  align-self: start;
+}
+
+/* Titulli */
+.cart-right h2 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+/* Logot e kartelave */
+.cart-right .card-types {
+  gap: 10px;
+  margin: 10px 0 20px;
+}
+
+.cart-right .card-type {
+  height: 45px;
+  padding: 6px;
+}
+
+.cart-right .card-type img {
+  max-width: 65px;
+  max-height: 32px;
+}
+
+/* Fushat e formularit */
+.cart-right .form-group {
+  margin-bottom: 14px;
+}
+
+.cart-right .form-group label {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.cart-right .form-group input {
+  height: 36px;
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+/* Rreshti i datës dhe CVV */
+.cart-right .form-row {
+  gap: 10px;
+}
+
+/* Butoni Checkout */
+.cart-right #checkout-btn {
+  min-height: 46px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* Pjesa e majtë */
+.cart-left h1,
+.cart-left h2 {
+  font-size: 18px;
+}
+
+.cart-left .cart-item {
+  min-height: 88px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.cart-left .cart-product-image {
+  width: 65px;
+  height: 65px;
+}
+
+/* Shopping Continue */
+.shopping-continue {
+  display: block;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* SHOPPING CONTINUE - FIGMA STYLE */
+
+.shopping-continue {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+  text-decoration: none;
+  color: #222;
+  font-weight: 600;
+}
+
+/* SHOPPING CONTINUE - FIGMA STYLE */
+
+.cart-left .continue-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+  color: #222;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cart-left .continue-link:hover {
+  color: #4b9d83;
+}
+
+/* CARD DETAILS - FINAL FIGMA ADJUSTMENTS */
+
+/* Paneli i gjelbër */
+.cart-right {
+  padding: 20px 18px;
+  border-radius: 6px;
+}
+
+/* Titulli Card Details */
+.cart-right h2 {
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+
+/* Logot e kartelave */
+.cart-right .card-types {
+  margin-top: 8px;
+  margin-bottom: 18px;
+  gap: 10px;
+}
+
+.cart-right .card-type {
+  height: 44px;
+}
+
+/* Fushat e pagesës */
+.cart-right .form-group {
+  margin-bottom: 12px;
+}
+
+.cart-right .form-group label {
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.cart-right .form-group input {
+  height: 34px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+/* Data dhe CVV */
+.cart-right .form-row {
+  gap: 10px;
+}
+
+/* Përmbledhja e çmimeve */
+.cart-right .payment-summary {
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.cart-right .payment-summary p {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+/* Butoni Checkout */
+.cart-right #checkout-btn {
+  min-height: 44px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+/* CART PAGE - SMALL FIGMA ADJUSTMENTS */
+
+@media (min-width: 851px) {
+  .cart-right {
+    padding: 0;
+  }
+
+  .cart-right .checkout-section {
+    padding: 24px;
+  }
+
+  .cart-right .form-group {
+    margin-bottom: 12px;
+  }
+
+  .cart-right .card-types {
+    margin-bottom: 18px;
+  }
+
+  .cart-right .pay-button {
+    margin-top: 12px;
+  }
+}
+
+/* HOME PAGE - FIGMA DESIGN */
+
+.home-page .home-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  background: transparent;
+  border: none;
+  padding: 28px 6%;
+}
+
+.home-page .home-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-page .logo-leaf {
+  font-size: 30px;
+}
+
+.home-page .navbar a {
+  color: white;
+}
+
+.home-page .navbar a:hover {
+  color: #4c9f85;
+}
+
+.home-page .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.home-page .header-icon {
+  color: white;
+  font-size: 25px;
+  text-decoration: none;
+}
+
+.home-page .cart {
+  color: white;
+}
+
+.home-page #cart-count {
+  background: #4c9f85;
+  color: white;
+}
+
+/* HERO */
+
+.home-page .hero {
+  min-height: 480px;
+  padding: 120px 20px 65px;
+  background-image: url("images/hero.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.home-page .hero-content h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.home-page .hero-leaf {
+  font-size: 0.85em;
+}
+
+.home-page .hero-content h2 {
+  font-size: 28px;
+  color: white;
+}
+
+.home-page .hero-content p {
+  font-size: 20px;
+}
+
+/* PRODUCTS */
+
+.home-page .products-section {
+  padding: 55px 7%;
+}
+
+.home-page .products-heading {
+  font-size: 23px;
+  color: #111;
+  margin: 45px 0 40px;
+}
+
+.home-page .products-heading span {
+  color: #4c9f85;
+}
+
+.home-page .category-btn {
+  background: #f0f0f0;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 20px;
+  font-size: 13px;
+}
+
+.home-page .category-btn.active {
+  background: #4c9f85;
+  color: white;
+}
+
+/* FOOTER */
+
+.home-page .footer {
+  background: #005b49;
+  color: white;
+  padding: 45px 7%;
+}
+
+.home-page .footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.home-page .footer-social,
+.home-page .footer-links {
+  display: flex;
+  gap: 18px;
+}
+
+.home-page .footer-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .home-page .home-header {
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .home-page .home-logo {
+    font-size: 22px;
+  }
+
+  .home-page .navbar {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .home-page .hero {
+    min-height: 430px;
+    padding-top: 150px;
+  }
+
+  .home-page .hero-content h2 {
+    font-size: 22px;
+  }
+
+  .home-page .hero-content p {
+    font-size: 16px;
+  }
+
+  .home-page .products-section {
+    padding: 35px 20px;
+  }
+
+  .home-page .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* RREGULLIMI I HERO SECTION */
+
+.home-page .hero {
+  min-height: 480px;
+  height: 480px;
+  padding: 100px 20px 40px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* AFROJMË PRODUKTET ME HERO */
+
+.home-page .products-section {
+  padding-top: 45px;
+}
+
+.home-page .products-heading {
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+.home-page .logo-leaf {
+  width: 38px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.home-page .home-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* GJETHJA TE TITULLI KRYESOR */
+
+.home-page .hero-leaf {
+  width: 85px;
+  height: 95px;
+  flex-shrink: 0;
+}
+
+.home-page .hero-content h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* FONTI I TITULLIT GREEN LAND */
+
+.home-page .hero-content h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(58px, 7vw, 100px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+/* LOGOJA NË HEADER */
+
+.home-page .home-logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 30px;
+}
+
+/* PËRSHTATJA PËR TELEFON */
+
+@media (max-width: 600px) {
+  .home-page .hero-content h1 {
+    font-size: 48px;
+    gap: 8px;
+  }
+
+  .home-page .hero-leaf {
+    width: 55px;
+    height: 65px;
+  }
+}
+
+/* IKONAT E HEADER-IT */
+
+.home-page .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.home-page .header-icon,
+.home-page .cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+}
+
+.home-page .header-icon svg,
+.home-page .cart svg {
+  display: block;
+}
+
+/* HEADER SIPAS FIGMA */
+
+.home-page .home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.home-page .header-actions {
+  margin-left: auto;
+}
+
+/* KATEGORITË DHE TITULLI SIPAS FIGMA */
+
+.home-page .categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 70px;
+}
+
+.home-page .products-heading {
+  margin-top: 0;
+  margin-bottom: 65px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #111;
+}
+
+.home-page .products-heading span {
+  color: #4c9f85;
+}
+
+/* PRODUKTET - 3 KOLONA SI NE FIGMA */
+
+.home-page .products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 70px 60px;
+}
+
+/* PERSHTATJA PER TABLET */
+
+@media (max-width: 900px) {
+  .home-page .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+/* PERSHTATJA PER TELEFON */
+
+@media (max-width: 600px) {
+  .home-page .products-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+/* KARTELAT E PRODUKTEVE - FIGMA */
+
+.home-page .product-card {
+  background-color: #f1f1f1;
+  border: none;
+  border-radius: 0;
+  padding: 20px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* FOTOGRAFIA E PRODUKTIT */
+
+.home-page .product-card > img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+/* INFORMACIONET E PRODUKTIT */
+
+.home-page .product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.home-page .product-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.3;
+}
+
+/* CMIMI */
+
+.home-page .product-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* BUTONI ADD TO CART */
+
+.home-page .add-to-cart {
+  background-color: #4c9f85;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.home-page .add-to-cart:hover {
+  background-color: #367d66;
+}
+
+/* KARTELAT E PRODUKTEVE - SI NE FIGMA */
+
+.home-page .product-card {
+  background: #f1f1f1;
+  padding: 16px 18px;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+}
+
+/* FOTOGRAFIA */
+
+.home-page .product-card > img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+/* INFORMACIONET */
+
+.home-page .product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.home-page .product-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* PERSHKRIMI I SHKURTER */
+
+.home-page .product-description {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b5b5b5;
+  margin: 0;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+/* CMIMI, BUTONI DHE ZEMRA */
+
+.home-page .product-bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.home-page .product-price {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* BUTONI ADD TO CART */
+
+.home-page .product-bottom .add-to-cart {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  font-size: 11px;
+  line-height: 1.2;
+  margin: 0;
+  border-radius: 4px;
+  background: #4c9f85;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* ZEMRA */
+
+.home-page .product-bottom .favorite-btn {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #222;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* TELEFON */
+
+@media (max-width: 600px) {
+  .home-page .product-bottom {
+    flex-wrap: wrap;
+  }
+}
+
+/* RREGULLIMI FINAL I MADHESISE SE KARTELAVE */
+
+.home-page .product-card {
+  padding: 15px 20px;
+  min-height: 0;
+}
+
+.home-page .product-card > img {
+  height: 155px;
+  margin-bottom: 10px;
+}
+
+.home-page .product-info {
+  gap: 8px;
+}
+
+.home-page .product-info h3 {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.home-page .product-description {
+  font-size: 12px;
+}
+
+.home-page .product-bottom {
+  margin-top: 5px;
+}
+
+.home-page .product-bottom .add-to-cart {
+  padding: 6px 9px;
+  font-size: 11px;
+}
+
+/* GJERESIA E SEKSIONIT TE PRODUKTEVE */
+
+.home-page .products-section {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 35px;
+  padding-right: 35px;
+}
+
+/* TRI KOLONA ME HAPESIRA TE RREGULLTA */
+
+.home-page .products-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 60px 45px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .home-page .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+/* TELEFON */
+
+@media (max-width: 600px) {
+  .home-page .products-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .home-page .products-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+/* KATEGORITE SIPAS FIGMA */
+
+.home-page .categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px 18px;
+  width: 100%;
+  margin: 0 0 65px;
+}
+
+/* BUTONAT E KATEGORIVE */
+
+.home-page .category-btn {
+  background-color: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 18px;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* KATEGORIA AKTIVE */
+
+.home-page .category-btn.active {
+  background-color: #4c9f85;
+  color: white;
+}
+
+/* KUR KALOJME MAUSIN */
+
+.home-page .category-btn:hover {
+  background-color: #dcebe5;
+}
+
+.home-page .category-btn.active:hover {
+  background-color: #39866e;
+}
+
+/* PERSHTATJA PER TELEFON */
+
+@media (max-width: 600px) {
+  .home-page .categories {
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .home-page .category-btn {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+}
+
+/* KATEGORITE E ZGJEDHURA SI NE FIGMA */
+
+.home-page .categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px 20px;
+  margin-bottom: 65px;
+}
+
+.home-page .category-btn {
+  padding: 11px 19px;
+  border-radius: 25px;
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.home-page .category-btn.active {
+  background: #4c9f85;
+  color: white;
+}
+
+/* FOOTER - GREEN LAND */
+
+.home-page .footer {
+  width: 100%;
+  background-color: #005b49;
+  color: white;
+  padding: 45px 7%;
+}
+
+/* PERMBAJTJA E FOOTER */
+
+.home-page .footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+/* TEKSTI */
+
+.home-page .footer-content p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* RRJETET SOCIALE */
+
+.home-page .footer-social {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+}
+
+/* LINKET */
+
+.home-page .footer-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.home-page .footer-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.home-page .footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* PERSHTATJA PER TELEFON */
+
+@media (max-width: 768px) {
+  .home-page .footer {
+    padding: 35px 20px;
+  }
+
+  .home-page .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .home-page .footer-social,
+  .home-page .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* PAGINATION - GREEN LAND */
+
+.home-page #pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin: 50px auto 30px;
+  padding: 10px 0;
+}
+
+/* BUTONAT E FAQEVE */
+
+.home-page #pagination .page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  background-color: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* FAQJA AKTIVE */
+
+.home-page #pagination .page-btn.active {
+  background-color: #4c9f85;
+  color: white;
+}
+
+/* HOVER */
+
+.home-page #pagination .page-btn:hover:not(:disabled):not(.active) {
+  background-color: #dcebe5;
+}
+
+/* BUTONAT E ÇAKTIVIZUAR */
+
+.home-page #pagination .page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* FAVORITES - GREEN LAND */
+
+.home-page .favorite-btn {
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.home-page .favorite-btn.is-favorite {
+  color: #e53935;
+}
+
+.home-page .favorite-btn:hover {
+  transform: scale(1.12);
+}
+
+.home-page #search-toggle {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* SEARCH ICON FIX */
+
+.home-page .header-actions #search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+  color: #ffffff;
+
+  cursor: pointer;
+  visibility: visible;
+  opacity: 1;
+}
+
+.home-page .header-actions #search-toggle svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* SEARCH BOX */
+
+.home-page .search-container[hidden] {
+  display: none;
+}
+
+.home-page .search-container {
+  position: absolute;
+  top: 90px;
+  right: 5%;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 350px;
+  max-width: 90%;
+  padding: 12px 15px;
+
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.home-page #search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333;
+  font-size: 15px;
+}
+
+.home-page #search-close {
+  border: none;
+  background: transparent;
+  color: #555;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* ADD TO CART NOTIFICATION */
+
+#cart-notification {
+  position: fixed;
+  top: 90px;
+  right: 25px;
+  z-index: 9999;
+
+  background-color: #005b49;
+  color: white;
+
+  padding: 15px 22px;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+}
+
+#cart-notification.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* =====================================
+   GREEN LAND - REMOVE PRODUCT MODAL
+===================================== */
+
+.remove-modal[hidden] {
+  display: none;
+}
+
+.remove-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.remove-modal-content {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 35px 30px;
+  background: #ffffff;
+  border-radius: 18px;
+
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+.remove-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+  background: #fff0ee;
+  color: #d94343;
+}
+
+.remove-modal-content h2 {
+  margin: 0 0 12px;
+  color: #1e1e1e;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.remove-modal-content p {
+  margin: 0 0 28px;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.remove-modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.cancel-remove-btn,
+.confirm-remove-btn {
+  flex: 1;
+  min-height: 46px;
+  padding: 12px;
+
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-remove-btn {
+  background: #f4f4f4;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.confirm-remove-btn {
+  background: #005b49;
+  color: white;
+  border: none;
+}
+
+.cancel-remove-btn:hover {
+  background: #e9e9e9;
+}
+
+.confirm-remove-btn:hover {
+  background: #004636;
+}
+
+@media (max-width: 480px) {
+  .remove-modal-content {
+    padding: 28px 20px;
+  }
+}
+
+/* SHOPPING CONTINUE LINK */
+
+/* SHOPPING CONTINUE */
+
+.cart-page .continue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  text-decoration: none;
+  border: none;
+  box-shadow: none;
+}
+
+.cart-page .continue-link:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* VIJA HORIZONTALE POSHTE LINKUT */
+
+.cart-page .cart-left {
+  position: relative;
+}
+
+.cart-page .continue-link {
+  margin-bottom: 12px;
+}
+
+.cart-page .cart-heading {
+  border-top: 1px solid #e5e5e5;
+  padding-top: 22px;
+}
+
+.cart-page .continue-link:focus:not(:focus-visible) {
+  outline: none;
+}
